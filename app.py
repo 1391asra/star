@@ -1,7 +1,7 @@
 from flask import Flask
 import random
 
-app = Flask(name)
+app = Flask(__name__)
 
 BASES = ["A", "T", "C", "G"]
 COMPLEMENT = {"A": "T", "T": "A", "C": "G", "G": "C"}
@@ -181,5 +181,5 @@ def health():
     return {"status": "ok"}
 
 
-if name == "main":
+if __name__ == "__main__":
     app.run(debug=True, host="0.0.0.0", port=5000)
